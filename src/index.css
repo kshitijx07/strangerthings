@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto+Mono:wght@300;400;700&family=Rubik+Glitch&family=Cinzel:wght@400;700&display=swap');
+
+:root {
+  --c-black: #050505;
+  --c-charcoal: #0a0a0a;
+  --c-blood: #8a0000;
+  --c-blood-bright: #ff0000;
+  --c-shadow-blue: #000c14;
+  --c-text-dim: #888;
+  --c-text-main: #e0e0e0;
+
+  --f-horror: 'Creepster', cursive;
+  --f-tech: 'Roboto Mono', monospace;
+  --f-glitch: 'Rubik Glitch', system-ui;
+  --f-cinematic: 'Cinzel', serif;
+
+  --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+body {
+  margin: 0;
+  background-color: var(--c-black);
+  color: var(--c-text-main);
+  font-family: var(--f-tech);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  cursor: none;
+  /* Custom cursor required */
+  background: radial-gradient(circle at center, #111 0%, #000 100%);
+}
+
+/* --- Atmospheric Layers --- */
+
+/* 1. Global Noise/Grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.15;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  animation: grainShift 8s steps(10) infinite;
+}
+
+@keyframes grainShift {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-5%, -5%);
+  }
+
+  20% {
+    transform: translate(-10%, 5%);
+  }
+
+  30% {
+    transform: translate(5%, -10%);
+  }
+
+  40% {
+    transform: translate(-5%, 15%);
+  }
+
+  50% {
+    transform: translate(-10%, 5%);
+  }
+
+  60% {
+    transform: translate(15%, 0);
+  }
+
+  70% {
+    transform: translate(0, 10%);
+  }
+
+  80% {
+    transform: translate(-15%, 0);
+  }
+
+  90% {
+    transform: translate(10%, 5%);
+  }
+}
+
+/* 2. Vignette & Fog Tint */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.95) 100%);
+  pointer-events: none;
+  z-index: 9998;
+  mix-blend-mode: multiply;
+}
+
+/* --- Typography Helpers --- */
+::selection {
+  background: var(--c-blood);
+  color: #fff;
+  text-shadow: 0 0 8px var(--c-blood-bright);
+}
+
+.text-cinematic {
+  font-family: var(--f-cinematic);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.text-glitch {
+  font-family: var(--f-glitch);
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-blood);
+}
+
+/* --- Preloader Styles (Moved from App.jsx/css for global access) --- */
+.preloader-container {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #c00;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  flex-direction: column;
+}
+
+.loader-title {
+  font-family: var(--f-cinematic);
+  font-size: clamp(2rem, 5vw, 6rem);
+  letter-spacing: 0.5em;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+  animation: breathe 4s ease-in-out infinite;
+  text-align: center;
+}
+
+.loader-sub {
+  font-family: var(--f-tech);
+  font-size: 0.8rem;
+  color: var(--c-text-dim);
+  margin-top: 2rem;
+  letter-spacing: 0.2em;
+}
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+    text-shadow: 0 0 10px rgba(180, 0, 0, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+    text-shadow: 0 0 30px rgba(255, 0, 0, 0.8), 0 0 60px rgba(255, 0, 0, 0.4);
+  }
+}

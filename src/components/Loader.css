@@ -1,0 +1,94 @@
+.loader-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #050505;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.canvas-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.loader-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    pointer-events: none;
+    /* Let clicks pass through if needed, though mostly visual */
+    margin-top: 30vh;
+    /* Push text down below the center interactive area if desired */
+}
+
+.loader-title {
+    font-family: 'Stranger Things', sans-serif;
+    color: #c42021;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px rgba(196, 32, 33, 0.6);
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards 0.5s;
+}
+
+.loader-status {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    /* Modern font fallback */
+    color: #ff4444;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards 0.8s;
+}
+
+.progress-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 68, 68, 0.2);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards 1s;
+}
+
+.progress-line {
+    height: 100%;
+    background: #c42021;
+    box-shadow: 0 0 10px #c42021;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

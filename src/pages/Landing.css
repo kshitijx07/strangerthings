@@ -1,0 +1,238 @@
+.landing {
+    width: 100vw;
+    height: 100vh;
+    background-color: #050505;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.landing-title {
+    font-family: 'Stranger Things', sans-serif;
+    color: #c42021;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 10px rgba(196, 32, 33, 0.5), 0 0 30px rgba(196, 32, 33, 0.3);
+    letter-spacing: 2px;
+    z-index: 10;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.windows-container {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 10;
+    perspective: 1000px;
+}
+
+/* Spores / Particles */
+.spores-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.spore {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    filter: blur(1px);
+    animation: drift linear infinite;
+}
+
+/* Generate random positions and durations for transparency illusion */
+.spore:nth-child(even) {
+    width: 2px;
+    height: 2px;
+    background: #888;
+}
+
+.spore:nth-child(odd) {
+    width: 3px;
+    height: 3px;
+    background: #ccc;
+}
+
+.spore:nth-child(1) {
+    left: 10%;
+    top: 110%;
+    animation-duration: 7s;
+    animation-delay: 0s;
+}
+
+.spore:nth-child(2) {
+    left: 30%;
+    top: 110%;
+    animation-duration: 10s;
+    animation-delay: 1s;
+}
+
+.spore:nth-child(3) {
+    left: 50%;
+    top: 110%;
+    animation-duration: 6s;
+    animation-delay: 2s;
+}
+
+.spore:nth-child(4) {
+    left: 70%;
+    top: 110%;
+    animation-duration: 12s;
+    animation-delay: 0.5s;
+}
+
+.spore:nth-child(5) {
+    left: 90%;
+    top: 110%;
+    animation-duration: 9s;
+    animation-delay: 3s;
+}
+
+.spore:nth-child(6) {
+    left: 20%;
+    top: 110%;
+    animation-duration: 8s;
+    animation-delay: 1.5s;
+}
+
+.spore:nth-child(7) {
+    left: 40%;
+    top: 110%;
+    animation-duration: 11s;
+    animation-delay: 2.5s;
+}
+
+.spore:nth-child(8) {
+    left: 60%;
+    top: 110%;
+    animation-duration: 13s;
+    animation-delay: 0.2s;
+}
+
+.spore:nth-child(9) {
+    left: 80%;
+    top: 110%;
+    animation-duration: 7.5s;
+    animation-delay: 1.2s;
+}
+
+.spore:nth-child(10) {
+    left: 15%;
+    top: 110%;
+    animation-duration: 9.5s;
+    animation-delay: 3.5s;
+}
+
+/* More spores */
+.spore:nth-child(11) {
+    left: 25%;
+    top: 110%;
+    animation-duration: 8s;
+    animation-delay: 0s;
+}
+
+.spore:nth-child(12) {
+    left: 35%;
+    top: 110%;
+    animation-duration: 6.5s;
+    animation-delay: 1.8s;
+}
+
+.spore:nth-child(13) {
+    left: 45%;
+    top: 110%;
+    animation-duration: 12.5s;
+    animation-delay: 0.5s;
+}
+
+.spore:nth-child(14) {
+    left: 55%;
+    top: 110%;
+    animation-duration: 9s;
+    animation-delay: 2.2s;
+}
+
+.spore:nth-child(15) {
+    left: 65%;
+    top: 110%;
+    animation-duration: 7s;
+    animation-delay: 1s;
+}
+
+.spore:nth-child(16) {
+    left: 75%;
+    top: 110%;
+    animation-duration: 11s;
+    animation-delay: 3s;
+}
+
+.spore:nth-child(17) {
+    left: 85%;
+    top: 110%;
+    animation-duration: 8.5s;
+    animation-delay: 0.2s;
+}
+
+.spore:nth-child(18) {
+    left: 95%;
+    top: 110%;
+    animation-duration: 10s;
+    animation-delay: 2s;
+}
+
+.spore:nth-child(19) {
+    left: 5%;
+    top: 110%;
+    animation-duration: 14s;
+    animation-delay: 1.5s;
+}
+
+.spore:nth-child(20) {
+    left: 50%;
+    top: 110%;
+    animation-duration: 6s;
+    animation-delay: 4s;
+}
+
+
+@keyframes drift {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}

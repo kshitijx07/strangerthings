@@ -1,0 +1,52 @@
+.character-window {
+    width: 300px;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.character-window:hover {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    border-color: rgba(255, 0, 0, 0.8);
+}
+
+.window-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    z-index: 2;
+}
+
+.window-overlay h3 {
+    font-family: 'Stranger Things', sans-serif;
+    color: #c42021;
+    text-shadow: 0 0 10px rgba(196, 32, 33, 0.5);
+    margin: 0;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+}
+
+.hover-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+}
+
+.character-window:hover .hover-layer {
+    opacity: 1;
+}
